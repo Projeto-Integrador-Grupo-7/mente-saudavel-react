@@ -39,8 +39,8 @@ const Login = () => {
             alert('Erro ao fazer login: ' + response.data.mensagem);
         }
         catch (error) {
-            let response = error.response.data;
-            alert('Erro ao fazer login: ' + response.mensagem + '\n\nDetalhes: ' + response.detalhes);
+            const mensagem = error.response?.data?.mensagem ?? 'Erro inesperado ao fazer login. Tente novamente.';
+            alert('Erro ao fazer login: ' + mensagem);
         }
     }
 

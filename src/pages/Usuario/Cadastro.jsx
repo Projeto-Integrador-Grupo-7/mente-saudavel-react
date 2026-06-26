@@ -41,8 +41,8 @@ const Cadastro = () => {
             navigate('/login');
         }
         catch (error) {
-            let response = error.response.data;
-            alert('Erro ao cadastrar: ' + response.mensagem + '\n\nDetalhes: ' + response.detalhes);
+            const mensagem = error.response?.data?.mensagem ?? 'Erro inesperado ao cadastrar. Tente novamente.';
+            alert('Erro ao cadastrar: ' + mensagem);
         }
     };
 
