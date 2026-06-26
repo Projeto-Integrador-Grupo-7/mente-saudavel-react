@@ -30,8 +30,9 @@ const Login = () => {
             const response = await api.post('usuarios/login', dados);
 
             if (response.status == 200) {
-                localStorage.setItem('usuarioId', response.data.usuarioId);
-                localStorage.setItem("nome", response.data.nome);
+                localStorage.setItem('token', response.data.token);
+                localStorage.setItem('usuarioId', response.data.usuario.usuarioId);
+                localStorage.setItem('nome', response.data.usuario.nome);
                 navigate('/home');
                 return;
             }

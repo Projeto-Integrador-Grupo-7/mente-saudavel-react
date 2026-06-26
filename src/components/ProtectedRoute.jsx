@@ -2,7 +2,7 @@ import { Navigate } from 'react-router-dom';
 import { jwtDecode } from 'jwt-decode';
 
 const ProtectedRoute = ({ children }) => {
-    return isTokenValid ? children : <Navigate to="/login" replace />;
+    return isTokenValid() ? children : <Navigate to="/login" replace />;
 };
 
 function isTokenValid() {

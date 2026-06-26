@@ -63,11 +63,8 @@ const Questionario = () => {
         e.preventDefault();
 
         try {
-            const usuarioId = localStorage.getItem('usuarioId');
-
             const dados = {
-                usuarioId: usuarioId,
-                respostas: formData 
+                respostas: formData
             };
 
             const response = await api.post('questionarios', dados, {

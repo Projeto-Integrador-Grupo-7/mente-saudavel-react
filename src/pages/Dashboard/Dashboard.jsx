@@ -38,10 +38,7 @@ const Dashboard = () => {
 
     const getTableData = async () => {
         try {
-            const usuarioId = localStorage.getItem('usuarioId');
-
             const response = await api.post('dashboard/historico', {
-                usuarioId: usuarioId,
                 dataInicio: dataInicio || null,
                 dataFim: dataFim || null
             });

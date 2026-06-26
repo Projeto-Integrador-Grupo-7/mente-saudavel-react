@@ -17,10 +17,8 @@ const Relatorio = () => {
 
     const getUltimoQuestionarioRespondido = async () => {
         try {
-            const usuarioId = localStorage.getItem('usuarioId');
-            debugger;
-            const response = await api.post('questionarios/relatorio', usuarioId);
-            debugger;
+            const response = await api.post('questionarios/relatorio');
+
             if (response.status == 200) {
                 let questionario = response.data;
 
